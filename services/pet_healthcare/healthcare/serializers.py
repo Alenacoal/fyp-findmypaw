@@ -1,3 +1,4 @@
+
 from rest_framework import serializers
 
 from .models import PetMedicalProfile, VaccinationRecord
@@ -55,6 +56,12 @@ class VaccinationRecordSerializer(serializers.ModelSerializer):
         cleaned = value.strip()
         if not cleaned:
             raise serializers.ValidationError('Vaccine name is required.')
+        return cleaned
+
+    def validate_veterinarian(self, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise serializers.ValidationError('Veterinarian name cannot be empty.')
         return cleaned
 
     def validate(self, attrs):
