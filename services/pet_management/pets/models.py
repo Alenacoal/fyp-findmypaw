@@ -25,5 +25,5 @@ class Pet(models.Model):
     class Meta:
         ordering = ['-created_at', 'id']
 
-    def __str__(self) -> str:
-        return f'{self.name} ({self.breed})'
+   def __str__(self) -> str:
+    return f'{self.name.strip()} ({self.breed.strip()})'
