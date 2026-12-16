@@ -7,4 +7,4 @@ from .models import Pet
 class PetAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'breed', 'owner', 'lost', 'created_at')
     list_filter = ('lost', 'gender')
-    search_fields = ('name', 'breed', 'owner__username')
+    search_fields = ('name', 'breed', 'owner__username', 'owner__email')
