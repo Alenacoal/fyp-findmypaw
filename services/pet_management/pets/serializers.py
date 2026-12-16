@@ -1,3 +1,4 @@
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
@@ -58,3 +59,23 @@ class PetSerializer(serializers.ModelSerializer):
             'updated_at',
         ]
         read_only_fields = ['id', 'owner', 'created_at', 'updated_at']
+
+    def validate_name(self, value):
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Pet name is required."
+            )
+
+        return value
+
+    def validate_breed(self, value):
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Pet breed is required."
+            )
+
+        return value
