@@ -1,3 +1,4 @@
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
@@ -58,3 +59,13 @@ class PetSerializer(serializers.ModelSerializer):
             'updated_at',
         ]
         read_only_fields = ['id', 'owner', 'created_at', 'updated_at']
+
+    def validate_name(self, value: str) -> str:
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                'Pet name cannot be empty.'
+            )
+
+        return value
