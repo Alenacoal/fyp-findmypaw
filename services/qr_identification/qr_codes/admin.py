@@ -9,9 +9,6 @@ class PetQRAdmin(admin.ModelAdmin):
     search_fields = ('pet_name', 'qr_token', 'breed')
     list_filter = ('lost', 'created_at')
 
-git checkout shawaiz
-     git add services/qr_identification/qr_codes/admin.py
-    git commit -m "Improve QR admin filters"
-git push origin shawaiz
+
     
    

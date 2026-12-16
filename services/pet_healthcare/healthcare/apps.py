@@ -5,7 +5,3 @@ class HealthcareConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'healthcare'
     verbose_name = 'Pet Healthcare'
-git checkout shawaiz
-    
-git commit -m "Improve healthcare app display name"
-git push origin shawaiz

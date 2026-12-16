@@ -21,7 +21,3 @@ class VaccinationRecordAdmin(admin.ModelAdmin):
     search_fields = ('vaccine_name', 'veterinarian')
     list_filter = ('date_administered', 'next_due_date')
 
-git checkout shawaiz
-    git add services/pet_healthcare/healthcare/admin.py
-git commit -m "Improve healthcare admin management"
-git push origin shawaiz
