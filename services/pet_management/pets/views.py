@@ -33,7 +33,7 @@ def register_view(request):
 @permission_classes([permissions.AllowAny])
 def login_view(request):
     """Authenticate an owner with username & password and return a token."""
-    username = request.data.get('username', '')
+    username = request.data.get('username', '').strip()
     password = request.data.get('password', '')
     user = authenticate(request, username=username, password=password)
     if user is None:
