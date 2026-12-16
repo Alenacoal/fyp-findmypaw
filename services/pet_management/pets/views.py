@@ -1,3 +1,4 @@
+
 from django.contrib.auth import authenticate
 from rest_framework import permissions, status, viewsets
 from rest_framework.authtoken.models import Token
@@ -23,6 +24,7 @@ def register_view(request):
     serializer.is_valid(raise_exception=True)
     user = serializer.save()
     token, _ = Token.objects.get_or_create(user=user)
+
     return Response(
         {'token': token.key, 'user': UserSerializer(user).data},
         status=status.HTTP_201_CREATED,
@@ -35,13 +37,17 @@ def login_view(request):
     """Authenticate an owner with username & password and return a token."""
     username = request.data.get('username', '')
     password = request.data.get('password', '')
+
     user = authenticate(request, username=username, password=password)
+
     if user is None:
         return Response(
             {'detail': 'Invalid username or password.'},
             status=status.HTTP_400_BAD_REQUEST,
         )
+
     token, _ = Token.objects.get_or_create(user=user)
+
     return Response({'token': token.key, 'user': UserSerializer(user).data})
 
 
@@ -67,7 +73,14 @@ class PetViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Pet.objects.filter(owner=self.request.user)
+        queryset = Pet.objects.filter(owner=self.request.user)
+
+        search_term = self.request.query_params.get('search', '').strip()
+
+        if search_term:
+            queryset = queryset.filter(name__icontains=search_term)
+
+        return queryset
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
